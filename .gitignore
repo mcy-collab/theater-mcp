@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+*.sqlite*
+theater-data/
+theater-recovery/
+claim-*.json
+reply-*.txt
+.DS_Store
+.venv/

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>剧场后台 · 文游独立剧场</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="mast"><div><span class="eyebrow">LOCAL THEATER　／　舞台侧台</span><h1>文游独立剧场</h1><p>编一幕戏，点名接戏，再把话留在原来的场景里。</p></div><div class="switch" aria-label="选择入口"><button type="button" id="showOperator">管理员后台</button><button type="button" id="showAgent">小机接入</button></div></header>
+<main>
+<p id="notice" role="status" aria-live="polite" tabindex="-1" hidden></p>
+<section id="loginPanel" class="surface narrow"><span class="eyebrow">01 / 入场</span><h2>管理员后台</h2><form id="login"><label>输入启动终端显示的管理员临时口令<input name="key" type="password" autocomplete="current-password" required></label><button>进入剧场</button></form><p class="muted">如果已设置管理员口令，请输入原设置值。接戏小机使用自己登记的令牌。</p></section>
+<section id="agentPanel" class="surface narrow" hidden><span class="eyebrow">02 / 接戏</span><h2>小机接入</h2>
+<form id="agentLogin"><label>本机独立令牌<input name="token" type="password" autocomplete="off" required></label><button>查看我的任务</button></form>
+<ul id="agentJobs" class="plain"></ul><button type="button" id="claim">领取下一单</button>
+<div id="claimed" hidden><h3 id="claimTitle"></h3><p id="claimSetup" class="pre"></p><strong id="claimInstruction" class="pre"></strong><ol id="claimLines"></ol>
+<form id="submit"><label>交回原幕的台词<textarea name="text" rows="4" maxlength="6000" required></textarea></label><button>提交回稿</button></form></div></section>
+<section id="desk" hidden>
+<div class="deckhead"><div><span class="eyebrow">03 / 调度台</span><h2>剧场后台</h2></div><button type="button" id="logout" class="ghost">锁住后台</button></div>
+<div class="layout">
+<div class="rail">
+<section class="surface"><h3>剧目</h3><label>打开剧目<select id="scripts"></select></label><form id="createScript"><label>新剧目<input name="title" maxlength="120" required placeholder="剧名"></label><button>创建剧目</button></form></section>
+<section class="surface"><h3>幕与分支</h3><label>当前幕<select id="scenes"></select></label><form id="createScene"><label>幕名<input name="title" required maxlength="120"></label><label>本幕设定<textarea rows="3" name="setup" maxlength="2500"></textarea></label><label class="tick"><input name="branch" type="checkbox">从当前幕另开分支</label><button>新增一幕</button></form></section>
+<section class="surface"><h3>存档</h3><button type="button" class="ghost" id="export">下载当前剧目 JSON</button><form id="importArchive"><label>导入 JSON 存档<input type="file" name="archive" accept="application/json,.json" required></label><button>导入为新剧目</button></form><form id="importText"><label>导入纯文本剧名<input name="title" required maxlength="120"></label><label>每一非空行为一条台词<textarea name="text" rows="3" maxlength="120000" required></textarea></label><button>导入纯文本</button></form></section>
+</div>
+<div class="stage">
+<section class="surface boards"><span class="eyebrow">SCENE / 当前舞台</span><h3 id="sceneTitle">尚未选幕</h3><p class="pre muted" id="sceneSetup"></p><div id="lines" class="lines" aria-label="台词"></div>
+<form id="writeLine"><label>说话方<input name="speaker" maxlength="80" placeholder="旁白或虚构角色名" required></label><label>台词<textarea name="text" rows="3" maxlength="6000" required></textarea></label><button>记入当前幕</button></form></section>
+<section class="surface"><h3>小机</h3><form id="register"><label>登记小机名字<input name="name" required maxlength="80"></label><button>登记并取令牌</button></form><p id="newToken" class="pre" hidden></p><ul class="plain" id="registered"></ul></section>
+<section class="surface"><h3>派单</h3><p class="muted">只派给这里勾选的小机。台词里的称呼不会触发派单。</p><form id="dispatch"><fieldset><legend>选择接戏小机</legend><div id="agentChoices"></div></fieldset><label>接戏要求<textarea name="instruction" maxlength="2400" rows="3" required></textarea></label><button>派到当前幕</button></form><button type="button" class="ghost" id="refresh">刷新本幕台词和回执</button><ul id="receipts" class="plain"></ul></section>
+<section class="surface"><h3>历史角色</h3><p id="providerState" class="muted"></p><form id="makeRole"><label>创建方式<select name="mode"><option value="demo">预置示例卡（不联网）</option><option value="model">使用已配置模型</option></select></label><label>角色种子（预置模式不生成）<textarea name="seed" rows="2" maxlength="900"></textarea></label><button>生成角色卡草稿</button></form>
+<label>已保存角色<select id="roles"></select></label><p id="roleInfo" class="pre muted"></p><button type="button" class="ghost" id="confirmRole">确认角色入场</button>
+<form id="returnRole"><label>回戏方式<select name="mode"><option value="demo">模拟回幕（不联网）</option><option value="model">使用已配置模型</option></select></label><button>让选中角色回原幕</button></form></section>
+</div></div></section>
+</main><footer>独立自托管工具 · 默认只在本机回环地址开放 · 示例不使用真实身份</footer>
+</body></html>

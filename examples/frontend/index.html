@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文游 · 自建前端接入示例</title>
+<script src="/app.js" defer></script>
+<main>
+<h1>文游 · 自建前端接入示例</h1>
+<p>这是独立页面。剧场仍负责派单和存档，两边看的是同一幕。</p>
+<form id="login">
+  <label>示例专用口令 <input id="key" type="password" required autocomplete="current-password"></label>
+  <button>进入示例</button>
+</form>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="desk" hidden>
+  <label>原幕 <select id="scenes"></select></label>
+  <button id="refresh" type="button">刷新原幕</button>
+  <form id="dispatch">
+    <fieldset><legend>点谁来接戏？</legend><div id="agents"></div></fieldset>
+    <label>接戏说明 <textarea id="instruction" required maxlength="2400"></textarea></label>
+    <button>派单</button>
+  </form>
+  <h2>这幕的戏单</h2><ul id="jobs"></ul>
+  <h2>这幕的台词</h2><ul id="lines"></ul>
+</section>
+</main>
+</html>
